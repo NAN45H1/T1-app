@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# colcon workspace output
+build/
+install/
+log/
+# training: Booster repos, venvs and Isaac Lab logs (see training/README.md)
+external/
+training/logs/
+training/motions/
+app/logs/
+app/recordings/
+app/lindy_launcher.json
