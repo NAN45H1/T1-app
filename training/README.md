@@ -8,6 +8,7 @@
 | `lindy_safety_check.py` | PC | Follow-me policy through the live safety filter with faults on purpose. |
 | `lindy_sdk_deploy.py` | robot | Plays a checked motion policy through Booster's public SDK (firmware < 1.7.2). |
 | `lindy_deploy.py` | robot | The same through booster_deploy (firmware 1.7.2+). |
+| `lindy_walk.py check` / `run` | PC / robot | holosoma's released T1 walking policy (`policies/holosoma_walk`): MuJoCo check, then walk on Lindy through Booster's SDK. |
 | `lindy_live_run.py` / `lindy_live.py` | robot / PC `--sim` | A follow-me policy follows the Rokoko suit live. |
 | `lindy_follow_hands.py` | robot | Follow me plus both Inspire hands from the gloves. |
 | `rokoko_sdk_stream.py` | PC | Suit -> the live stream, through Rokoko's Device SDK (no Studio seat). |
