@@ -11,3 +11,5 @@ training/motions/
 app/logs/
 app/recordings/
 app/lindy_launcher.json
+# from the OMOMO dataset, terms unclear (see training/BOX_CARRY.md)
+training/policies/box_carry/motion.npz

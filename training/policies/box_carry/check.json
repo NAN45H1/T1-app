@@ -1,0 +1,328 @@
+{
+  "passed": true,
+  "policy_file": "policy.pt",
+  "policy_sha256": "6c1904f55a14f63fa0d9fb339d2a77d62768748525ec56f3632cd2ff8089b812",
+  "motion_sha256": "9027465f452c1cf1c11adac6124de188f5d8c0ed8c07c18df1ef600a13d540a7",
+  "checked": "2026-12-22T00:31:44",
+  "result": {
+    "passed": true,
+    "with_box": true,
+    "plain": {
+      "passed": true,
+      "problem": null,
+      "seconds": 11.0,
+      "mean_joint_error": 0.12983024523339487,
+      "max_lean": 0.45713871673779094,
+      "box_kg": 1.25,
+      "box_edges_m": [
+        0.181,
+        0.174,
+        0.177
+      ],
+      "walked": 0.7474458223142878,
+      "motion_walked": 0.8437160849571228
+    },
+    "disturbed": [
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12785089768469335,
+        "max_lean": 0.45482275357051066,
+        "box_kg": 0.5247914532927936,
+        "box_edges_m": [
+          0.197,
+          0.146,
+          0.122
+        ],
+        "walked": 0.7775034348452848,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1302888284894553,
+        "max_lean": 0.4647101901099207,
+        "box_kg": 1.9229741707058658,
+        "box_edges_m": [
+          0.182,
+          0.228,
+          0.134
+        ],
+        "walked": 0.8198254836892321,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1262239101122726,
+        "max_lean": 0.4543516967455462,
+        "box_kg": 0.6378739132026454,
+        "box_edges_m": [
+          0.152,
+          0.15,
+          0.215
+        ],
+        "walked": 0.7477121933449531,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.14438561482862994,
+        "max_lean": 0.4786756355793352,
+        "box_kg": 1.3732430540965517,
+        "box_edges_m": [
+          0.131,
+          0.142,
+          0.213
+        ],
+        "walked": 0.8221068561918635,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12971296524459666,
+        "max_lean": 0.4518216269775739,
+        "box_kg": 0.6212540358434033,
+        "box_edges_m": [
+          0.234,
+          0.175,
+          0.234
+        ],
+        "walked": 0.7817914876313041,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12537593851712617,
+        "max_lean": 0.43624386185912273,
+        "box_kg": 0.9287020701322124,
+        "box_edges_m": [
+          0.218,
+          0.211,
+          0.179
+        ],
+        "walked": 0.803071308460964,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1306387471678582,
+        "max_lean": 0.4729618315941278,
+        "box_kg": 1.0617451483818234,
+        "box_edges_m": [
+          0.186,
+          0.155,
+          0.161
+        ],
+        "walked": 0.8428572566396254,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1302772864496166,
+        "max_lean": 0.43732797158458714,
+        "box_kg": 0.8378107849858878,
+        "box_edges_m": [
+          0.196,
+          0.221,
+          0.21
+        ],
+        "walked": 0.7947669919194026,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13284030351449141,
+        "max_lean": 0.4687322234969349,
+        "box_kg": 1.6828234037300434,
+        "box_edges_m": [
+          0.16,
+          0.232,
+          0.155
+        ],
+        "walked": 0.7971321141880235,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13190525590018792,
+        "max_lean": 0.4485470730628138,
+        "box_kg": 1.6663011243802681,
+        "box_edges_m": [
+          0.225,
+          0.148,
+          0.189
+        ],
+        "walked": 0.8147239529562624,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12882764420726084,
+        "max_lean": 0.4623104836778129,
+        "box_kg": 0.7239231846230304,
+        "box_edges_m": [
+          0.236,
+          0.139,
+          0.216
+        ],
+        "walked": 0.7897581270131737,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13255392197858204,
+        "max_lean": 0.44409469677341984,
+        "box_kg": 0.5430335125579169,
+        "box_edges_m": [
+          0.136,
+          0.174,
+          0.189
+        ],
+        "walked": 0.8146461406341852,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12801062026484447,
+        "max_lean": 0.4386399388703295,
+        "box_kg": 0.7689371156271614,
+        "box_edges_m": [
+          0.151,
+          0.227,
+          0.14
+        ],
+        "walked": 0.8393323154235399,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13165749348700045,
+        "max_lean": 0.4535208871357592,
+        "box_kg": 0.8921695421247149,
+        "box_edges_m": [
+          0.225,
+          0.216,
+          0.214
+        ],
+        "walked": 0.7703693704478868,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1283079441298138,
+        "max_lean": 0.47664247250233605,
+        "box_kg": 1.7901781799788916,
+        "box_edges_m": [
+          0.221,
+          0.157,
+          0.201
+        ],
+        "walked": 0.7506954734731724,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.11709951344538819,
+        "max_lean": 0.4155001213116332,
+        "box_kg": 0.5672572635356282,
+        "box_edges_m": [
+          0.204,
+          0.212,
+          0.158
+        ],
+        "walked": 0.8991169183684778,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.12838510812006212,
+        "max_lean": 0.4736936686195551,
+        "box_kg": 1.022119325653993,
+        "box_edges_m": [
+          0.189,
+          0.165,
+          0.128
+        ],
+        "walked": 0.8537137619988108,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13489255886186252,
+        "max_lean": 0.458892413392514,
+        "box_kg": 1.052119912496407,
+        "box_edges_m": [
+          0.222,
+          0.133,
+          0.184
+        ],
+        "walked": 0.8442727482756424,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.13376281612976032,
+        "max_lean": 0.4585023860424955,
+        "box_kg": 0.6240873769971744,
+        "box_edges_m": [
+          0.169,
+          0.2,
+          0.151
+        ],
+        "walked": 0.7752564659715612,
+        "motion_walked": 0.8437160849571228
+      },
+      {
+        "passed": true,
+        "problem": null,
+        "seconds": 11.0,
+        "mean_joint_error": 0.1226652312211015,
+        "max_lean": 0.41974133614191134,
+        "box_kg": 0.5900729061837899,
+        "box_edges_m": [
+          0.171,
+          0.225,
+          0.15
+        ],
+        "walked": 0.7855920910676729,
+        "motion_walked": 0.8437160849571228
+      }
+    ]
+  }
+}

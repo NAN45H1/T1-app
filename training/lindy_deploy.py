@@ -22,6 +22,7 @@ Safety on top of booster_deploy's own (it stops when the trunk is more than 60 d
   - --seconds plays only the start of the motion, for the first runs.
 """
 import argparse
+import copy
 import hashlib
 import json
 import subprocess
@@ -31,6 +32,7 @@ import time
 from pathlib import Path
 
 import lindy_sim2sim as sim
+import motion_plan
 
 ROBOT_VENV = sim.EXTERNAL / "robot-venv"
 ROS_SETUP = "/opt/booster/BoosterRos2Interface/install/setup.bash"
@@ -87,8 +89,9 @@ def limit_bounds():
 
 # -- booster_deploy, extended ---------------------------------------------------------------------
 
-def lindy_policy_class(base):
-    """booster_deploy's BeyondMimic policy, with joint targets kept inside the limits and a clean end."""
+def lindy_policy_class(base, plan=False):
+    """booster_deploy's BeyondMimic policy, with joint targets kept inside the limits and a clean end. `plan`: the policy
+    was trained with motion_plan.py's preview of the motion."""
     import torch
 
     lo, hi = (torch.tensor(b, dtype=torch.float32) for b in limit_bounds())
@@ -100,6 +103,18 @@ def lindy_policy_class(base):
         def reset(self):
             super().reset()
             self.end_frame = self.motion.time_step_total + int(round(HOLD_SECONDS / self.controller.cfg.policy_dt))
+            if plan:
+                m = self.motion
+                self.plan = torch.from_numpy(motion_plan.plan(
+                    m.body_pos_w[:, self.anchor_index].numpy(), m.body_quat_w[:, self.anchor_index].numpy(),
+                    m.joint_pos.numpy(), self.robot.cfg.sim_joint_names))
+
+        def compute_observation(self):
+            obs = super().compute_observation()
+            if not plan:
+                return obs
+            row = min(self.current_frame, len(self.plan) - 1)
+            return torch.cat([obs, self.plan[row:row + 1]], dim=1)
 
         def inference(self):
             targets = super().inference()
@@ -148,11 +163,13 @@ def lindy_portal_class(base):
 
 
 def make_task(policy, motion, seconds):
-    cfg = sim.load_task(policy, motion, ghost=False)
+    cfg = copy.deepcopy(sim.load_task(policy, motion, ghost=False))  # booster_deploy hands out one shared cfg
     if seconds is not None:
         cfg.policy.motion_frame_range = (0, max(1, int(round(seconds / cfg.policy_dt))))
     cfg.policy.stop_at_motion_end = False  # LindyPolicy ends it after holding the last frame
-    cfg.policy.constructor = lindy_policy_class(cfg.policy.constructor)
+    info = None if policy is None else Path(policy).with_name("info.json")
+    plan = info is not None and info.is_file() and json.loads(info.read_text()).get("plan", False)
+    cfg.policy.constructor = lindy_policy_class(cfg.policy.constructor, plan)
     return cfg
 
 

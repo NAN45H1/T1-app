@@ -4,6 +4,8 @@
 |---|---|---|
 | `setup_env.py sim` / `robot` | PC / robot | Installs Booster's repos and the venvs into `external/`. Safe to re-run. |
 | `lindy_sim2sim.py check` | PC | Motion policy in MuJoCo: pass/fail, writes `check.json`. |
+| `lindy_box_check.py` | PC | Box-carry policy in MuJoCo with the box: pass/fail, writes `check.json`. The real run: [`BOX_CARRY.md`](BOX_CARRY.md). |
+| `box_track.py` | PC | Compares an OptiTrack recording of a box carry with the planned path. |
 | `lindy_follow.py take` | PC | Follow-me policy fed a suit take as if live: pass/fail, writes `follow_check.json`. |
 | `lindy_safety_check.py` | PC | Follow-me policy through the live safety filter with faults on purpose. |
 | `lindy_sdk_deploy.py` | robot | Plays a checked motion policy through Booster's public SDK (firmware < 1.7.2). |
