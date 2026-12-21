@@ -8,7 +8,8 @@ its right, and stops, still holding it. It takes 9 s, then it stands still for 2
 What it can't do:
 
 - **Pick the box up off the floor.** The person in the recording bends 80 to 90 degrees for that; the robot's safety stop
-  is at 34 degrees (0.6 rad). A person puts the box between its hands.
+  is at 34 degrees (0.6 rad). Leaning 26 degrees, its hands get down to about 24 cm above the floor (calculated, not
+  tried). A person puts the box between its hands.
 - **See the box.** It feels only its own joints and its IMU. If the box isn't there, it squeezes air and walks anyway.
 - **Correct its path.** It doesn't know where it is, so it will end a bit off from where it should.
 
@@ -83,7 +84,7 @@ robot then goes limp and **drops the box**.
 
 ## E. OptiTrack (only to measure)
 
-The policy doesn't use OptiTrack. It is there to measure where the robot and the box went. Names of menus differ
+The policy doesn't use OptiTrack. It measures where the robot and the box went. Names of menus differ
 between Motive versions, and we don't know yet which one the lab has.
 
 1. **Clear and mask.** Take shiny things out of the area, open Motive, open the Calibration pane, mask what still shines.
@@ -94,12 +95,19 @@ between Motive versions, and we don't know yet which one the lab has.
 4. **Markers.** At least 3 per body, better 4 or more, unevenly placed so that no two sides look alike. On the box: not
    on the two side faces, where the hands press. On the robot: on the trunk, where the arms don't hide them.
 5. **Rigid bodies.** Select the box's markers, Ctrl+T, name it `box`. The same for `trunk`. Lift the box: `box` must follow.
-6. **Record.** Start recording before you press `r`, stop after the robot stands. Then export the two bodies.
-7. **Live data, only if you need it.** Settings > Streaming: enable NatNet, Local Interface = the network the other
-   computer is on (not Loopback), Up Axis = Z. Ports are 1510 (command) and 1511 (data).
+6. **Pivots.** Move each body's pivot to about the middle of the trunk and of the box: the comparison below uses them.
+7. **Record.** Start recording at least 2 s before you press `r`, stop when the robot has given the box back.
+8. **Export** the take as CSV: header on, rotation type quaternion, global (world) coordinates, axes as Motive has them (Y up),
+   rigid bodies included.
+9. **Compare with the plan:**
 
-Compare: the trunk should end about 0.8 m from its start (in simulation it was 0.75 m) and turn about 30 degrees to the right, and the box should stay about 32 cm in
-front of the trunk.
+       python training/box_track.py recording.csv training/policies/box_carry
+
+   It prints how far the robot was off its path, how far it walked and turned, and how much the box moved in its hands.
+   It has only been tried on made-up recordings, so check the first real one by eye: the trunk should end about 0.8 m from its
+   start (0.75 m in simulation) and turn about 30 degrees to the right.
+10. **Live data, only if you need it.** Settings > Streaming: enable NatNet, Local Interface = the network the other
+   computer is on (not Loopback), Up Axis = Z. Ports are 1510 (command) and 1511 (data).
 
 Motive's own pages: [calibration](https://docs.optitrack.com/motive/calibration),
 [rigid bodies](https://docs.optitrack.com/motive/rigid-body-tracking),
